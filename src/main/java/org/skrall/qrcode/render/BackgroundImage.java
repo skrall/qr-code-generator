@@ -32,12 +32,13 @@ public record BackgroundImage(BufferedImage image, String dataUrl) {
     /**
      * How far from a dark background toward the nearest ink an inverted code's image may reach.
      *
-     * <p>A reader binarizes before it inverts, and treats a flat area as paper. Under light
-     * modules, a flat stretch of washed image only 96 below them still counts as light, so once
-     * inverted it reads as module colour and swallows the quiet zone. Keeping the image this close
-     * to the background avoids that: a sweep of five dark backgrounds, four light inks and three
-     * images failed outright at 0.3 of the way, never at 0.2, and decoded within 5% as often as the
-     * same codes without an image at 0.15.
+     * <p>Some readers, ZXing before 3.6 among them, binarize before they invert, and treat a flat
+     * area as paper. Under light modules, a flat stretch of washed image only 96 below them still
+     * counts as light, so once inverted it reads as module colour and swallows the quiet zone.
+     * Keeping the image this close to the background avoids that. ZXing 3.6 inverts first and
+     * tolerates more, but the codes are for readers of either kind: in a sweep of five dark
+     * backgrounds, four light inks and six images, every code decoded with both 3.5.4 and 3.6.0 at
+     * 0.15, while 3.5.4 lost 6% at 0.2 and 41% at 0.3.
      */
     static final double INVERTED_REACH = 0.15;
 

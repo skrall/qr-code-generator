@@ -51,9 +51,10 @@ Keep them terse. One-line subject, and a body only when it earns its place.
   image goes down first, then modules and eyes, so the finder gaps and logo plate stay solid. The
   SVG renderer embeds the washed PNG, not the original upload.
 - On an inverted code (modules lighter than the background) the wash also keeps the image within
-  `BackgroundImage.INVERTED_REACH` of the background. ZXing binarizes before inverting and treats a
-  flat area as light, so the plain 96/255 rule leaves a quiet zone that reads as modules.
-  `InvertedCodeTest` sweeps that; rerun a sweep before loosening it.
+  `BackgroundImage.INVERTED_REACH` of the background. Readers that binarize before inverting
+  (ZXing before 3.6) treat a flat area as light, so the plain 96/255 rule leaves a quiet zone that
+  reads as modules. ZXing 3.6 inverts first and tolerates more, so `InvertedCodeTest` passing is
+  not enough to loosen it: sweep against 3.5.4 as well.
 - Finder artwork is pushed to the modules' side of the background, not decided by the
   background's own brightness, or a mid-grey background gets rings that do not match the code.
   On an inverted code it must also get `FinderArtworkImage.INVERTED_REACH` of the way to the
