@@ -129,8 +129,8 @@ class AppRuntimeHintsTest {
     void hibernateCanFindTheDialectOverrideForms() {
         RuntimeHints hints = all(classLoader);
 
-        assertThat(RuntimeHintsPredicates.reflection().onType(org.hibernate.annotations.DialectOverride.class)
-                .withMemberCategory(MemberCategory.DECLARED_CLASSES)).accepts(hints);
+        assertThat(RuntimeHintsPredicates.reflection().onType(org.hibernate.annotations.DialectOverride.class))
+                .accepts(hints);
         // A nest member Hibernate reads the meta-annotation of.
         assertThat(RuntimeHintsPredicates.reflection()
                 .onType(org.hibernate.annotations.DialectOverride.SQLInsert.class)).accepts(hints);

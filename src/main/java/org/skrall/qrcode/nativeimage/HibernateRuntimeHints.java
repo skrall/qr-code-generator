@@ -270,8 +270,8 @@ public class HibernateRuntimeHints implements RuntimeHintsRegistrar {
                         MemberCategory.INVOKE_PUBLIC_CONSTRUCTORS);
             }
         }
-        hints.reflection().registerTypeIfPresent(classLoader, DIALECT_OVERRIDE,
-                MemberCategory.DECLARED_CLASSES, MemberCategory.PUBLIC_CLASSES);
+        // Registering a type is enough for its nested classes to be listed; no member category needed.
+        hints.reflection().registerTypeIfPresent(classLoader, DIALECT_OVERRIDE);
         for (String type : LOOKUPS) {
             hints.reflection().registerTypeIfPresent(classLoader, type,
                     MemberCategory.INVOKE_PUBLIC_CONSTRUCTORS, MemberCategory.INVOKE_PUBLIC_METHODS,
