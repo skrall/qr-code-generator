@@ -56,6 +56,8 @@ Keep them terse. One-line subject, and a body only when it earns its place.
   `InvertedCodeTest` sweeps that; rerun a sweep before loosening it.
 - Finder artwork is pushed to the modules' side of the background, not decided by the
   background's own brightness, or a mid-grey background gets rings that do not match the code.
+  On an inverted code it must also get `FinderArtworkImage.INVERTED_REACH` of the way to the
+  modules; rerun a sweep before loosening it.
 - A gradient's line and circle come from `Gradient`, which both renderers read; don't compute
   gradient geometry inside a renderer. It spans the canvas in user space, not each module. Its
   check is on the two stops only, which is exact because both formats interpolate in sRGB and
