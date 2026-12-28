@@ -93,6 +93,20 @@ class InvertedCodeTest {
     }
 
     @Test
+    void anInvertedCodeDecodesWithSolidCornerArtworkOfAnyBrightness() throws IOException {
+        // Artwork only 96 above the background is a mid-grey beside white modules, and whether a
+        // reader takes it for dark or light then depends on the background and the ZXing version.
+        Color[] artworks = {Color.BLACK, new Color(0x20, 0x30, 0x60), new Color(0x80, 0x80, 0x80),
+                new Color(0xc0, 0x40, 0x40), Color.WHITE};
+        for (String background : new String[] {"#000000", "#111827", "#303030"}) {
+            for (Color color : artworks) {
+                assertInvertedCodeWorks(style("#ffffff", null, background, null, FinderShape.CUSTOM,
+                        "#ffffff", new QrFinderArtwork(solidPng(color))));
+            }
+        }
+    }
+
+    @Test
     void cornerArtworkFollowsTheModulesNotTheBackgroundsOwnBrightness() throws IOException {
         // The background is just below mid-grey but lighter than the modules. Artwork used to be
         // lightened on any background below 128, which put light rings around a dark-module code.

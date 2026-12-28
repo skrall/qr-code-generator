@@ -16,7 +16,8 @@ import org.skrall.qrcode.model.QrFinderArtwork;
  *
  * <p>Because the artwork is arbitrary, its light pixels could otherwise erase the rings. Every
  * pixel is therefore pushed to a luminance that contrasts with the background by at least
- * {@link Images#MIN_CONTRAST}. The adjusted image is also what the SVG renderer embeds, so both
+ * {@link Images#MIN_CONTRAST}, and on an inverted code by {@link #INVERTED_REACH} of the way to
+ * the modules. The adjusted image is also what the SVG renderer embeds, so both
  * formats show the same artwork.
  *
  * @param image   the adjusted pixels, used by the PNG renderer
@@ -27,6 +28,16 @@ public record FinderArtworkImage(BufferedImage image, String dataUrl) {
     /** The artwork is only seven modules wide, so a larger source gains nothing. */
     private static final int MAX_EMBEDDED_SIDE = 512;
 
+    /**
+     * How far from a dark background toward the modules an inverted code's artwork must reach.
+     *
+     * <p>{@link Images#MIN_CONTRAST} alone leaves dark artwork a mid-grey between the background
+     * and much lighter modules, and a reader's local threshold can put it on the wrong side. In a
+     * sweep of four dark backgrounds, two light inks and six artworks, solid artwork always decoded
+     * with ZXing 3.6 from 0.8, but not at 0.75. Going higher helps two-tone artwork a little more
+     * but bleaches it towards the module colour.
+     */
+    static final double INVERTED_REACH = 0.8;
 
     /**
      * @param modules the modules' colour (the gradient's start when there is one): the artwork is
@@ -107,7 +118,8 @@ public record FinderArtworkImage(BufferedImage image, String dataUrl) {
                         blue = Images.clamp(blue * factor);
                     }
                 } else {
-                    double target = Math.min(255, backgroundLuminance + Images.MIN_CONTRAST);
+                    double target = Math.min(255, backgroundLuminance + Math.max(Images.MIN_CONTRAST,
+                            (modulesLuminance - backgroundLuminance) * INVERTED_REACH));
                     if (pixelLuminance < target) {
                         double factor = (target - pixelLuminance) / Math.max(1, 255 - pixelLuminance);
                         red = Images.clamp(red + (255 - red) * factor);
