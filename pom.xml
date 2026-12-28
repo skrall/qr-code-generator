@@ -248,6 +248,32 @@
                     </execution>
                 </executions>
             </plugin>
+            <!--
+                Loads Mockito as an agent when the test JVM starts. Left to attach itself later, it
+                makes the JDK warn, and a future JDK will refuse. The properties goal sets
+                org.mockito:mockito-core:jar to the jar's path; @{...} is read when surefire runs,
+                after that. The agent extends the boot classpath, which class data sharing warns
+                about, so sharing is off for tests.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>locate-mockito-agent</id>
+                        <goals>
+                            <goal>properties</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>-Xshare:off "-javaagent:@{org.mockito:mockito-core:jar}"</argLine>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
